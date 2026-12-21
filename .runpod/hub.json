@@ -1,6 +1,6 @@
 {
-  "title": "Real-ESRGAN (Upscaler)",
-  "description": "RunPod Serverless Worker for Real-ESRGAN, a high-performance image upscaling model.",
+  "title": "Real-ESRGAN & Spandrel Upscaler",
+  "description": "Runpod Serverless Worker for image upscaling and face enhancement with Real-ESRGAN and other Spandrel-supported upscaler models.",
   "type": "serverless",
   "category": "image",
   "iconUrl": "https://raw.githubusercontent.com/ashleykleynhans/runpod-worker-real-esrgan/main/assets/icon.png",
