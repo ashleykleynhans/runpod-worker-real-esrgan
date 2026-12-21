@@ -76,7 +76,12 @@ returns the output as a JSON response in the following format:
 
 ## Acknowledgements
 
+- [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN) for the Real-ESRGAN models and upscaling utilities
 - [Real-ESRGAN (ai-forever)](https://github.com/ai-forever/Real-ESRGAN)
+- [BasicSR](https://github.com/XPixelGroup/BasicSR)
+- [Spandrel](https://github.com/chaiNNer-org/spandrel) for model architecture detection and loading
+- [GFPGAN](https://github.com/TencentARC/GFPGAN) for face enhancement
+- [stable-diffusion-webui](https://github.com/AUTOMATIC1111/stable-diffusion-webui) for the upscaler discovery approach
 
 ## Community and Contributing
 
