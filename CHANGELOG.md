@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file.
 
-## [2.0.6] - 2026-12-21
+## [3.0.0] - 2026-12-21
 
 ### Added
 - Support multiple upscaler architectures via Spandrel with automatic architecture and scale detection, model discovery from `/workspace/models/ESRGAN`, and custom model support
@@ -17,7 +17,7 @@ All notable changes to this project will be documented in this file.
 - Upgrade Python to 3.12
 - Bump GitHub Actions workflow dependencies to latest versions
 - Run test coverage by default with pytest
-- Update docs and bump version to 2.0.6
+- Update docs and bump version to 3.0.0
 
 ## [2.0.5] - 2026-02-13
 

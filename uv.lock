@@ -1950,7 +1950,7 @@ wheels = [
 
 [[package]]
 name = "runpod-worker-real-esrgan"
-version = "2.0.6"
+version = "3.0.0"
 source = { virtual = "." }
 dependencies = [
     { name = "basicsr" },
