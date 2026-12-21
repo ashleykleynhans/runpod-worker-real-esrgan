@@ -7,12 +7,6 @@ INPUT_SCHEMA = {
         'type': str,
         'required': False,
         'default': 'RealESRGAN_x4plus',
-        'constraints': lambda model: model in [
-            'RealESRGAN_x4plus',
-            'RealESRNet_x4plus',
-            'RealESRGAN_x4plus_anime_6B',
-            'RealESRGAN_x2plus',
-        ]
     },
     'scale': {
         'type': float,

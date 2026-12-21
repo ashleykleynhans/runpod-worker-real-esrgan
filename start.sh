@@ -10,4 +10,4 @@ ln -s /runpod-volume/.cache /root/.cache
 echo "Starting RunPod Handler"
 export PYTHONUNBUFFERED=1
 cd /workspace/runpod-worker-real-esrgan
-python3 -u handler.py
+exec .venv/bin/python -u handler.py

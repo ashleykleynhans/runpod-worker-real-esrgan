@@ -4,7 +4,13 @@ The is the source code for a [RunPod](https://runpod.io?ref=2xxro4sy)
 Serverless worker that uses [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN)
 for Restoration/Upscaling.
 
-## Model
+## Models
+
+Just like [stable-diffusion-webui](https://github.com/AUTOMATIC1111/stable-diffusion-webui),
+the worker discovers upscaler models by filename and auto-detects their
+architecture and scale with [Spandrel](https://github.com/chaiNNer-org/spandrel).
+This means any Spandrel-supported architecture (ESRGAN/RRDBNet,
+Real-ESRGAN SRVGGNetCompact, SwinIR, Swin2SR, HAT, and others) can be used.
 
 The following models are available by default:
 
@@ -12,6 +18,21 @@ The following models are available by default:
 * RealESRGAN_x4plus
 * RealESRNet_x4plus
 * RealESRGAN_x4plus_anime_6B
+* realesr-animevideov3
+* realesr-general-x4v3
+* realesr-general-wdn-x4v3
+* 4x-UltraSharp
+* lollypop
+
+The built-in `Lanczos` and `Nearest` resizers are also available.
+
+### Adding custom models
+
+Place any Spandrel-supported `.pth`, `.pt`, or `.safetensors` model file in
+`/workspace/models/ESRGAN` (or any subdirectory of it) and use the filename
+without its extension as the `model` value. For example,
+`/workspace/models/ESRGAN/4x_NMKD-Siax_200k.pth` is selected with
+`"model": "4x_NMKD-Siax_200k"`.
 
 ## Testing
 

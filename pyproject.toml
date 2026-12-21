@@ -1,0 +1,42 @@
+[project]
+name = "runpod-worker-real-esrgan"
+version = "3.0.0"
+description = "RunPod Serverless worker for image upscaling with Real-ESRGAN and other Spandrel-supported models"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "basicsr @ git+https://github.com/XPixelGroup/BasicSR.git@8d56e3a045f9fb3e1d8872f92ee4a4f07f886b0a",
+    "facexlib==0.3.0",
+    "gfpgan==1.3.8",
+    "numpy",
+    "opencv-python",
+    "Pillow",
+    "python-dotenv",
+    "runpod==1.7.10",
+    "spandrel",
+    "torch==2.6.0",
+    "torchaudio==2.6.0",
+    "torchvision==0.21.0",
+    "tqdm",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+]
+
+[tool.uv]
+package = false
+# Refuse packages published in the last 3 days to reduce supply chain risk.
+# Keep in sync with UV_EXCLUDE_NEWER in the Dockerfile.
+exclude-newer = "3 days"
+
+[[tool.uv.index]]
+name = "pytorch-cu124"
+url = "https://download.pytorch.org/whl/cu124"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu124", marker = "sys_platform == 'linux' and platform_machine == 'x86_64'" }
+torchaudio = { index = "pytorch-cu124", marker = "sys_platform == 'linux' and platform_machine == 'x86_64'" }
+torchvision = { index = "pytorch-cu124", marker = "sys_platform == 'linux' and platform_machine == 'x86_64'" }

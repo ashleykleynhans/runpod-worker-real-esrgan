@@ -1,0 +1,17 @@
+[run]
+source = .
+omit =
+    */tests/*
+    */.venv/*
+    */realesrgan/*
+    */__pycache__/*
+    setup.py
+    create_test_json.py
+    test_endpoint.py
+
+[report]
+fail_under = 100
+exclude_lines =
+    pragma: no cover
+    if __name__ == .__main__.:
+    raise NotImplementedError

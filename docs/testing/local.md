@@ -1,16 +1,10 @@
 # Local Testing
 
-## Create and activate Python venv
+## Install dependencies and activate the virtualenv
 
 ```bash
-python3 -m venv venv
-source venv/bin/activate
-```
-
-## Install Requirements
-
-```bash
-pip install -r requirements.txt
+uv sync --frozen
+source .venv/bin/activate
 ```
 
 ## Start the local server in a terminal
@@ -31,8 +25,8 @@ your RunPod endpoint instead of running locally.
 
 ## Run test scripts
 
-Once the venv is created and activated, the requirements
-installed, and the credentials removed from the .env
+Once the dependencies are installed, the virtualenv activated,
+and the credentials removed from the .env
 file, you can change directory to the `tests` directory
 and run a script, for example:
 
