@@ -2,6 +2,7 @@
 source = .
 omit =
     */tests/*
+    */examples/*
     */.venv/*
     */realesrgan/*
     */__pycache__/*

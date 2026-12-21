@@ -9,27 +9,28 @@ source .venv/bin/activate
 
 ## Add Runpod credentials to .env
 
-Copy the `.env.example` file to '.env' as
-follows:
+Copy the `.env.example` file to `.env` in the `examples`
+directory as follows:
 
 ```bash
-cd tests
+cd examples
 cp .env.example .env
 ```
 
 Edit the .env file and add your RunPod API key to
 `RUNPOD_API_KEY` and your endpoint ID to
-`RUNPOD_ENDPOINT_ID`.  Without these credentials,
-the tests will attempt to run locally instead of
+`RUNPOD_ENDPOINT_ID`. Without these credentials,
+the examples will attempt to run locally instead of
 on RunPod.
 
-## Run test scripts
+## Run example scripts
 
 Once the dependencies are installed, the virtualenv activated,
-and the credentials added to the .env
-file, you can run a script, for example:
+and the credentials added to the `.env`
+file, you can run a script from the `examples` directory, for example:
 
 ```bash
+cd examples
 python upscale.py
 ```
 
