@@ -11,7 +11,7 @@ dependencies = [
     "opencv-python",
     "Pillow",
     "python-dotenv",
-    "runpod==1.7.10",
+    "runpod==2.5.0",
     "spandrel",
     "torch==2.6.0",
     "torchaudio==2.6.0",
