@@ -10,6 +10,17 @@ from dotenv import dotenv_values
 OUTPUT_FORMAT = 'JPEG'
 
 
+class Timer:
+    def __init__(self):
+        self.start = time.time()
+
+    def restart(self):
+        self.start = time.time()
+
+    def get_elapsed_time(self):
+        return round(time.time() - self.start, 1)
+
+
 def encode_image_to_base64(image_path):
     with open(image_path, 'rb') as image_file:
         return str(base64.b64encode(image_file.read()).decode('utf-8'))
@@ -41,6 +52,7 @@ def run_upscale_example(
         face_enhance=False,
         half=False,
         source_image=DEFAULT_SOURCE_IMAGE):
+    timer = Timer()
     source_image_base64 = encode_image_to_base64(source_image)
     payload = {
         "input": {
@@ -51,7 +63,10 @@ def run_upscale_example(
             "half": half
         }
     }
-    post_request(payload)
+    try:
+        post_request(payload)
+    finally:
+        print(f'Total time taken for RunPod Serverless API call {timer.get_elapsed_time()} seconds')
 
 
 def post_request(payload):
