@@ -1,11 +1,19 @@
 ARG CUDA_VERSION="12.4.1"
+ARG UV_VERSION="0.13.15"
+FROM ghcr.io/astral-sh/uv:${UV_VERSION} AS uv
 FROM nvidia/cuda:${CUDA_VERSION}-cudnn-devel-ubuntu22.04
 
+# UV_EXCLUDE_NEWER enforces a 3-day minimum package age to reduce supply
+# chain risk; keep in sync with [tool.uv] exclude-newer in pyproject.toml.
 ENV DEBIAN_FRONTEND=noninteractive \
-    PIP_PREFER_BINARY=1 \
-    PYTHONUNBUFFERED=1
+    PYTHONUNBUFFERED=1 \
+    UV_NO_CACHE=1 \
+    UV_EXCLUDE_NEWER="3 days"
 
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
+
+# Install uv from the pinned official image
+COPY --from=uv /uv /uvx /bin/
 
 # Upgrade apt packages and install required dependencies
 RUN apt update && \
@@ -53,29 +61,24 @@ RUN mkdir -p /workspace/models/ESRGAN && \
     mkdir -p /workspace/models/GFPGAN && \
     wget -O /workspace/models/GFPGAN/GFPGANv1.3.pth https://github.com/TencentARC/GFPGAN/releases/download/v1.3.0/GFPGANv1.3.pth
 
-# Install Torch
-ARG INDEX_URL="https://download.pytorch.org/whl/cu124"
-ARG TORCH_VERSION="2.6.0+cu124"
-RUN pip3 install --no-cache-dir torch==${TORCH_VERSION} torchvision torchaudio --index-url ${INDEX_URL}
-
 # 1. Clone the worker repo
-# 2. Install requirements
-# 3. Setup the local requirements
+# 2. Install Python dependencies from the uv lockfile
+# 3. Overlay the latest worker source
 # 4. Create test_input.json file for test inference
 # 5. Run test inference using handler.py to cache the models
 ENV WORKER_BUILD_ENV="docker"
-RUN git clone https://github.com/ashleykleynhans/runpod-worker-real-esrgan.git && \
-    cd runpod-worker-real-esrgan && \
-    pip3 install git+https://github.com/XPixelGroup/BasicSR.git && \
-    pip3 install -r requirements.txt && \
-    pip3 install -e . --no-deps && \
-    python3 create_test_json.py && \
-    python3 -u handler.py
+RUN git clone https://github.com/ashleykleynhans/runpod-worker-real-esrgan.git
+COPY pyproject.toml uv.lock /workspace/runpod-worker-real-esrgan/
+RUN cd runpod-worker-real-esrgan && \
+    uv sync --frozen --no-dev
+COPY handler.py upscaler.py /workspace/runpod-worker-real-esrgan/
+COPY schemas /workspace/runpod-worker-real-esrgan/schemas/
+RUN cd runpod-worker-real-esrgan && \
+    .venv/bin/python create_test_json.py && \
+    .venv/bin/python -u handler.py
 
 # Docker container start script
-ADD start.sh /start.sh
-ADD handler.py /workspace/runpod-worker-real-esrgan/handler.py
+COPY --chmod=755 start.sh /start.sh
 
 # Start the container
-RUN chmod +x /start.sh
 ENTRYPOINT /start.sh

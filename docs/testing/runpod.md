@@ -1,16 +1,10 @@
 # Runpod Testing
 
-## Create and activate Python venv
+## Install dependencies and activate the virtualenv
 
 ```bash
-python3 -m venv venv
-source venv/bin/activate
-```
-
-## Install Requirements
-
-```bash
-pip install -r requirements.txt
+uv sync --frozen
+source .venv/bin/activate
 ```
 
 ## Add Runpod credentials to .env
@@ -31,8 +25,8 @@ on RunPod.
 
 ## Run test scripts
 
-Once the venv is created and activated, the requirements
-installed, and the credentials added to the .env
+Once the dependencies are installed, the virtualenv activated,
+and the credentials added to the .env
 file, you can run a script, for example:
 
 ```bash
