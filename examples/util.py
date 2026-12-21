@@ -32,6 +32,28 @@ def handle_response(resp_json):
         print(json.dumps(resp_json, indent=4, default=str))
 
 
+DEFAULT_SOURCE_IMAGE = '../data/src_upscale.jpeg'
+
+
+def run_upscale_example(
+        model,
+        scale=2,
+        face_enhance=False,
+        half=False,
+        source_image=DEFAULT_SOURCE_IMAGE):
+    source_image_base64 = encode_image_to_base64(source_image)
+    payload = {
+        "input": {
+            "source_image": source_image_base64,
+            "model": model,
+            "scale": scale,
+            "face_enhance": face_enhance,
+            "half": half
+        }
+    }
+    post_request(payload)
+
+
 def post_request(payload):
     env = dotenv_values('.env')
     runpod_api_key = env.get('RUNPOD_API_KEY', None)

@@ -1,20 +1,6 @@
 #!/usr/bin/env python3
-from util import post_request, encode_image_to_base64
-
-SOURCE_IMAGE = '../data/src_upscale.jpeg'
+from util import run_upscale_example
 
 
 if __name__ == '__main__':
-    source_image_base64 = encode_image_to_base64(SOURCE_IMAGE)
-
-    payload = {
-        "input": {
-            "source_image": source_image_base64,
-            "model": "RealESRGAN_x4plus",
-            "scale": 2,
-            "face_enhance": True,
-            "half": False
-        }
-    }
-
-    post_request(payload)
+    run_upscale_example('RealESRGAN_x4plus', face_enhance=True)
