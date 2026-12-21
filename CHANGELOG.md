@@ -4,9 +4,14 @@ All notable changes to this project will be documented in this file.
 
 ## [3.1.0] - 2026-12-21
 
+### Added
+- Add timing output to the upscale example scripts
+
 ### Changed
 - Upgrade CUDA base image to 12.8.1 and PyTorch to 2.11.0 with torchvision 0.26.0 and torchaudio 2.11.0
 - Require CUDA 12.8 or newer in RunPod Hub and allow up to CUDA 13.4
+- Update Runpod Hub title and description
+- Ignore incompatible Dependabot updates for CUDA 12.8
 - Bump version to 3.1.0
 
 ## [3.0.0] - 2026-12-21
