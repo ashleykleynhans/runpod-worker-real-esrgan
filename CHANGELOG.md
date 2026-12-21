@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [3.1.0] - 2026-12-21
+
+### Changed
+- Upgrade CUDA base image to 12.8.1 and PyTorch to 2.11.0 with torchvision 0.26.0 and torchaudio 2.11.0
+- Allow CUDA 13.1 through 13.4 in RunPod Hub
+- Bump version to 3.1.0
+
 ## [3.0.0] - 2026-12-21
 
 ### Added

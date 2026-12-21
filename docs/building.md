@@ -5,7 +5,7 @@ but will obviously create a more bulky Docker image as a result.
 
 You can either use my pre-built Docker image:
 ```
-ghcr.io/ashleykleynhans/runpod-worker-real-esrgan:3.0.0
+ghcr.io/ashleykleynhans/runpod-worker-real-esrgan:3.1.0
 ```
 
 Or alternatively, you can build it yourself following the
@@ -21,7 +21,7 @@ git clone https://github.com/ashleykleynhans/runpod-worker-real-esrgan.git
 
 ```bash
 cd runpod-worker-real-esrgan
-docker build -t dockerhub-username/runpod-worker-real-esrgan:3.0.0 .
+docker build -t dockerhub-username/runpod-worker-real-esrgan:3.1.0 .
 docker login
-docker push dockerhub-username/runpod-worker-real-esrgan:3.0.0
+docker push dockerhub-username/runpod-worker-real-esrgan:3.1.0
 ```
