@@ -15,6 +15,7 @@ All notable changes to this project will be documented in this file.
 - Enforce a 3-day minimum package age with uv `exclude-newer` to reduce supply chain risk
 - Use pinned uv 0.13.15 in the Docker image and run the worker with the project virtualenv Python
 - Upgrade Python to 3.12
+- Bump GitHub Actions workflow dependencies to latest versions
 - Run test coverage by default with pytest
 - Update docs and bump version to 2.0.6
 
