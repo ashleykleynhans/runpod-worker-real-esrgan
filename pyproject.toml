@@ -19,6 +19,11 @@ dependencies = [
     "tqdm",
 ]
 
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
 [tool.uv]
 package = false
 # Refuse packages published in the last 3 days to reduce supply chain risk.

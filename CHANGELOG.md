@@ -8,6 +8,7 @@ All notable changes to this project will be documented in this file.
 - Support multiple upscaler architectures via Spandrel with automatic architecture and scale detection, model discovery from `/workspace/models/ESRGAN`, and custom model support
 - Built-in Lanczos and Nearest upscalers
 - Default models `realesr-animevideov3`, `realesr-general-x4v3`, `realesr-general-wdn-x4v3`, `4x-UltraSharp`, and `lollypop`
+- Unit test suite for upscaler discovery, resize upscalers, Spandrel wrapper, input schema, and handler error paths
 
 ### Changed
 - Migrate dependency management from `requirements.txt` to uv with `pyproject.toml` and `uv.lock`
