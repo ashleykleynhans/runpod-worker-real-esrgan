@@ -8,12 +8,9 @@ import traceback
 import runpod
 from runpod.serverless.utils.rp_validator import validate
 from runpod.serverless.modules.rp_logger import RunPodLogger
-from basicsr.archs.rrdbnet_arch import RRDBNet
-from basicsr.utils.download_util import load_file_from_url
-from realesrgan import RealESRGANer
-# from realesrgan.archs.srvgg_arch import SRVGGNetCompac
 from PIL import Image
 from schemas.input import INPUT_SCHEMA
+from upscaler import find_upscaler
 
 # Use /workspace for the Docker volume mount path
 # otherwise use the current working directory
@@ -23,7 +20,6 @@ if worker_build_env:
 else:
     VOLUME_PATH = os.getcwd()
 
-GPU_ID = 0
 TMP_PATH = f'{VOLUME_PATH}/tmp'
 MODELS_PATH = f'{VOLUME_PATH}/models/ESRGAN'
 GFPGAN_MODEL_PATH = f'{VOLUME_PATH}/models/GFPGAN/GFPGANv1.3.pth'
@@ -42,17 +38,11 @@ def upscale(
         tile=0,
         tile_pad=10,
         pre_pad=0,
-        half=False,
-        denoise_strength=0.5
+        half=False
 ):
     """
-    model_name options:
-        - RealESRGAN_x4plus
-        - RealESRNet_x4plus
-        - RealESRGAN_x4plus_anime_6B
-        - RealESRGAN_x2plus
-        - realesr-animevideov3
-        - realesr-general-x4v3
+    model_name: Name (without extension) of any model file in MODELS_PATH,
+                any Spandrel-supported architecture, or 'Lanczos'/'Nearest'
 
     image_extension: .jpg or .png
 
@@ -66,13 +56,8 @@ def upscale(
 
     pre_pad: Pre padding size at each border
 
-    denoise_strength: 0 for weak denoise (keep noise)
-                      1 for strong denoise ability
-                      Only used for the realesr-general-x4v3 model
+    half: Use half precision when supported by the selected model
     """
-
-    # determine models according to model names
-    model_name = model_name.split('.')[0]
 
     if image_extension == '.jpg':
         image_format = 'JPEG'
@@ -81,62 +66,15 @@ def upscale(
     else:
         raise ValueError(f'Unsupported image type, must be either JPEG or PNG')
 
-    if model_name == 'RealESRGAN_x4plus':  # x4 RRDBNet model
-        model = RRDBNet(num_in_ch=3, num_out_ch=3, num_feat=64, num_block=23, num_grow_ch=32, scale=4)
-        netscale = 4
-    elif model_name == 'RealESRNet_x4plus':  # x4 RRDBNet model
-        model = RRDBNet(num_in_ch=3, num_out_ch=3, num_feat=64, num_block=23, num_grow_ch=32, scale=4)
-        netscale = 4
-    elif model_name == 'RealESRGAN_x4plus_anime_6B':  # x4 RRDBNet model with 6 blocks
-        model = RRDBNet(num_in_ch=3, num_out_ch=3, num_feat=64, num_block=6, num_grow_ch=32, scale=4)
-        netscale = 4
-    elif model_name == 'RealESRGAN_x2plus':  # x2 RRDBNet model
-        model = RRDBNet(num_in_ch=3, num_out_ch=3, num_feat=64, num_block=23, num_grow_ch=32, scale=2)
-        netscale = 2
-    # TODO: Implement these
-    # elif model_name == 'realesr-animevideov3':  # x4 VGG-style model (XS size)
-    #     model = SRVGGNetCompact(num_in_ch=3, num_out_ch=3, num_feat=64, num_conv=16, upscale=4, act_type='prelu')
-    #     netscale = 4
-    #     file_url = ['https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.5.0/realesr-animevideov3.pth']
-    # elif model_name == 'realesr-general-x4v3':  # x4 VGG-style model (S size)
-    #     model = SRVGGNetCompact(num_in_ch=3, num_out_ch=3, num_feat=64, num_conv=32, upscale=4, act_type='prelu')
-    #     netscale = 4
-    #     file_url = [
-    #         'https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.5.0/realesr-general-wdn-x4v3.pth',
-    #         'https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.5.0/realesr-general-x4v3.pth'
-    #     ]
-    elif model_name == '4x-UltraSharp':  # x4 RRDBNet model
-        model = RRDBNet(num_in_ch=3, num_out_ch=3, num_feat=64, num_block=23, num_grow_ch=32, scale=4)
-        netscale = 4
-    elif model_name == 'lollypop':  # x4 RRDBNet model
-        model = RRDBNet(num_in_ch=3, num_out_ch=3, num_feat=64, num_block=23, num_grow_ch=32, scale=4)
-        netscale = 4
-    else:
-        raise ValueError(f'Unsupported model: {model_name}')
-
-    # determine model paths
-    model_path = os.path.join(MODELS_PATH, model_name + '.pth')
-
-    if not os.path.isfile(model_path):
-        raise Exception(f'Could not find model: {model_path}')
-
-    # use dni to control the denoise strength
-    dni_weight = None
-    # if model_name == 'realesr-general-x4v3' and denoise_strength != 1:
-    #     wdn_model_path = model_path.replace('realesr-general-x4v3', 'realesr-general-wdn-x4v3')
-    #     model_path = [model_path, wdn_model_path]
-    #     dni_weight = [denoise_strength, 1 - denoise_strength]
-
-    upsampler = RealESRGANer(
-        scale=netscale,
-        model_path=model_path,
-        dni_weight=dni_weight,
-        model=model,
+    # Models are discovered from MODELS_PATH and their architecture is
+    # auto-detected by Spandrel.
+    upscaler_data = find_upscaler(model_name, MODELS_PATH)
+    upsampler = upscaler_data.upscaler.create_upsampler(
+        upscaler_data.path,
         tile=tile,
         tile_pad=tile_pad,
         pre_pad=pre_pad,
         half=half,
-        gpu_id=GPU_ID
     )
 
     if face_enhance:  # Use GFPGAN for face enhancement

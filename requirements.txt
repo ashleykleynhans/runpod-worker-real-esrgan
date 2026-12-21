@@ -8,3 +8,4 @@ torchvision
 tqdm
 python-dotenv
 runpod==1.7.10
+spandrel
