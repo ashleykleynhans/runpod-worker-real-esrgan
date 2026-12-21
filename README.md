@@ -1,8 +1,9 @@
-# Real-ESRGAN | RunPod Serverless Worker
+# Upscaler | Runpod Serverless Worker
 
-The is the source code for a [RunPod](https://runpod.io?ref=2xxro4sy)
-Serverless worker that uses [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN)
-for Restoration/Upscaling.
+This is the source code for a [Runpod](https://runpod.io?ref=2xxro4sy)
+Serverless worker for image upscaling and face enhancement using
+[Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN) and other
+Spandrel-supported upscaler models.
 
 ## Models
 
@@ -29,19 +30,20 @@ The built-in `Lanczos` and `Nearest` resizers are also available.
 ### Adding custom models
 
 Place any Spandrel-supported `.pth`, `.pt`, or `.safetensors` model file in
-`/workspace/models/ESRGAN` (or any subdirectory of it) and use the filename
-without its extension as the `model` value. For example,
+`/workspace/models/ESRGAN` in the Docker container (or `models/ESRGAN` relative
+to the directory you run `handler.py` from locally) and use the filename without
+its extension as the `model` value. For example,
 `/workspace/models/ESRGAN/4x_NMKD-Siax_200k.pth` is selected with
 `"model": "4x_NMKD-Siax_200k"`.
 
 ## Testing
 
 1. [Local Testing](docs/testing/local.md)
-2. [RunPod Testing](docs/testing/runpod.md)
+2. [Runpod Testing](docs/testing/runpod.md)
 
 ## Building the Docker image that will be used by the Serverless Worker
 
-1. [Building the Image](docs/building.md) 
+1. [Building the Image](docs/building.md)
 
 ## API
 
@@ -50,29 +52,37 @@ The worker provides an API for inference. The API payload looks like this:
 ```json
 {
   "input": {
-     "source_image": "base64 encoded source image content",
-     "model": "RealESRGAN_x4plus",
-     "scale": 2,
-     "face_enhance": true
+    "source_image": "base64 encoded source image content",
+    "model": "RealESRGAN_x4plus",
+    "scale": 2,
+    "face_enhance": true,
+    "tile": 0,
+    "tile_pad": 10,
+    "pre_pad": 0,
+    "half": false
   }
 }
 ```
 
+`source_image` is required. All other fields are optional, with `model`
+defaulting to `RealESRGAN_x4plus` and `scale` defaulting to `2`.
+
 ## Serverless Handler
 
 The serverless handler (`handler.py`) is a Python script that handles
-inference requests.  It defines a function handler(event) that takes an
-inference request, runs the inference using the Real-ESRGAN model, and
+inference requests. It defines a function `handler(event)` that takes an
+inference request, runs the inference using the selected upscaler model, and
 returns the output as a JSON response in the following format:
 
 ```json
 {
   "output": {
-    "status": "ok",
     "image": "base64 encoded output image"
   }
 }
 ```
+
+If inference fails, the output contains an `error` traceback and `refresh_worker` set to `true`.
 
 ## Acknowledgements
 
