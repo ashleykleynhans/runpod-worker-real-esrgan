@@ -14,3 +14,132 @@ All notable changes to this project will be documented in this file.
 - Enforce a 3-day minimum package age with uv `exclude-newer` to reduce supply chain risk
 - Use pinned uv 0.13.15 in the Docker image and run the worker with the project virtualenv Python
 - Update docs and bump version to 2.0.6
+
+## [2.0.5] - 2026-02-13
+
+### Added
+- Added support for CUDA 13.0 in RunPod Hub
+
+### Changed
+- Increased RunPod Hub test timeout from 10 seconds to 30 seconds
+- Bumped release version and Docker image
+
+## [2.0.4] - 2026-02-13
+
+### Changed
+- Improved GitHub workflow
+
+## [2.0.3] - 2025-10-24
+
+### Added
+- Added GitHub Docker image build workflow
+
+### Changed
+- Switched Docker image publishing to GitHub Container Registry
+- Bumped Docker image
+
+### Fixed
+- Attempted to fix installation issue
+
+## [2.0.1] - 2025-10-24
+
+### Added
+- Allowed CUDA 12.9 in RunPod Hub
+
+### Changed
+- Updated README
+
+## [2.0.0] - 2025-06-14
+
+### Added
+- Added RunPod Hub configuration and `WORKER_BUILD_ENV` support
+- Added funding configuration
+
+### Changed
+- Bumped CUDA to version 12.4 and PyTorch to version 2.6.0
+- Renamed `rp_handler.py` to `handler.py`
+- Removed support for network volumes
+- Bumped RunPod SDK to version 1.7.11 and updated requirements
+- Updated docs and fixed local testing
+
+## [1.1.4] - 2023-12-01
+
+### Added
+- Added example script and updated docs
+
+### Changed
+- Changed Docker `CMD` to `ENTRYPOINT` to suppress the Nvidia notice
+- Improved error handling and bumped RunPod SDK to latest version
+- Removed virtualenv usage
+
+## [1.1.2] - 2023-10-24
+
+### Changed
+- Bumped Docker image
+
+### Fixed
+- Improved error handling when the source image is invalid
+
+## [1.1.1] - 2023-10-24
+
+### Changed
+- Use `python3` instead of `python`
+- Bumped Docker image
+
+## [1.1.0] - 2023-10-24
+
+### Added
+- Added support for half precision
+
+### Changed
+- Updated paths
+- Installed the correct version of PyTorch
+- General cleanup
+
+## [1.0.4] - 2023-10-24
+
+### Added
+- Added support for `4x-UltraSharp` and `lollypop` models
+
+### Changed
+- Added `rp_handler.py` to the container from the local build context
+- Bumped RunPod SDK to latest version
+- Updated README and docs
+
+### Fixed
+- Fail jobs that cause exceptions
+
+## [1.0.3] - 2023-07-15
+
+### Added
+- Added support for standalone containers without a network volume
+
+### Changed
+- Updated README
+
+### Fixed
+- Exit the polling loop when the job fails
+
+## [1.0.2] - 2023-07-13
+
+### Added
+- Added input validation
+
+### Changed
+- Changed temporary path to the network volume
+
+### Fixed
+- Improved error handling and validation
+- Cast values to strings so they can be serialized
+
+## [1.0.1] - 2023-07-13
+
+### Fixed
+- Default to PNG when the image extension cannot be determined
+
+## [1.0.0] - 2023-07-12
+
+### Added
+- Initial release of the RunPod Serverless worker for Real-ESRGAN image upscaling
+- Support for additional inference parameters, input validation, and pre-downloaded workspace models
+- Docker image, test payload generator, and documentation
