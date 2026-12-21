@@ -2,7 +2,7 @@
 name = "runpod-worker-real-esrgan"
 version = "2.0.6"
 description = "RunPod Serverless worker for image upscaling with Real-ESRGAN and other Spandrel-supported models"
-requires-python = ">=3.10,<3.11"
+requires-python = ">=3.12,<3.13"
 dependencies = [
     "basicsr @ git+https://github.com/XPixelGroup/BasicSR.git@8d56e3a045f9fb3e1d8872f92ee4a4f07f886b0a",
     "facexlib==0.3.0",
@@ -22,6 +22,7 @@ dependencies = [
 [dependency-groups]
 dev = [
     "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
 ]
 
 [tool.uv]

@@ -15,32 +15,49 @@ SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 # Install uv from the pinned official image
 COPY --from=uv /uv /uvx /bin/
 
-# Upgrade apt packages and install required dependencies
-RUN apt update && \
-    apt upgrade -y && \
-    apt install -y \
-      python3-dev \
-      python3-pip \
-      python3.10-venv \
-      fonts-dejavu-core \
-      rsync \
-      git \
-      jq \
-      moreutils \
-      aria2 \
-      wget \
-      curl \
-      libglib2.0-0 \
-      libsm6 \
-      libgl1 \
-      libxrender1 \
-      libxext6 \
-      ffmpeg \
-      libgoogle-perftools-dev \
-      procps && \
+# Upgrade apt packages, add the deadsnakes PPA, and install Python 3.12 and
+# required dependencies. The Launchpad PPA intermittently returns 503s, so
+# retry downloads aggressively and retry the install itself before giving up.
+RUN apt-get update -o Acquire::Retries=10 && \
+    apt-get upgrade -y -o Acquire::Retries=10 && \
+    apt-get install -y -o Acquire::Retries=10 software-properties-common && \
+    add-apt-repository -y ppa:deadsnakes/ppa && \
+    apt-get update -o Acquire::Retries=10 && \
+    for attempt in 1 2 3 4 5; do \
+      apt-get install -y -o Acquire::Retries=10 \
+        python3.12 \
+        python3.12-dev \
+        python3.12-venv \
+        fonts-dejavu-core \
+        rsync \
+        git \
+        jq \
+        moreutils \
+        aria2 \
+        wget \
+        curl \
+        libglib2.0-0 \
+        libsm6 \
+        libgl1 \
+        libxrender1 \
+        libxext6 \
+        ffmpeg \
+        libgoogle-perftools-dev \
+        procps && break; \
+      echo "apt-get install failed (attempt ${attempt}), retrying in 15s..." >&2; \
+      sleep 15; \
+    done && \
     apt-get autoremove -y && \
     rm -rf /var/lib/apt/lists/* && \
     apt-get clean -y
+
+# Make Python 3.12 the default python3.
+# The version check runs in its own layer: the Runpod Hub build scanner
+# rejects executing a binary in the same layer that extracted the .deb
+# archives which installed it.
+RUN update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.12 100 && \
+    update-alternatives --set python3 /usr/bin/python3.12 && \
+    python3.12 --version
 
 # Install the models
 WORKDIR /workspace
