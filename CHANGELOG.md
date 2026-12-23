@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+## [3.2.0] - 2026-12-23
+
+### Changed
+- Upgrade CUDA base image to 12.9.2 and PyTorch to 2.13.0 with torchvision 0.28.0 to address CVE-2025-3000 and allow setuptools 83.0.0 or newer for CVE-2026-59890
+- Remove the unused torchaudio dependency
+- Update Dependabot ignores for the cu129 index
+- Require CUDA 12.9 or newer in RunPod Hub
+- Bump version to 3.2.0
+
 ## [3.1.0] - 2026-12-21
 
 ### Added

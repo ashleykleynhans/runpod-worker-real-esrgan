@@ -7,14 +7,10 @@ updates:
       interval: "weekly"
     open-pull-requests-limit: 0
     ignore:
-      # torch 2.11.0 is the latest release available on the cu128 index and
-      # requires setuptools<82. Newer torch and setuptools releases cannot be
-      # resolved for the CUDA 12.8 image.
+      # torch 2.13.0 is the latest release available on the cu129 index.
+      # Newer torch and torchvision releases cannot be resolved for the
+      # CUDA 12.9 image.
       - dependency-name: "torch"
-        versions: [">=2.12.0"]
+        versions: [">=2.14.0"]
       - dependency-name: "torchvision"
-        versions: [">=0.27.0"]
-      - dependency-name: "torchaudio"
-        versions: [">=2.12.0"]
-      - dependency-name: "setuptools"
-        versions: [">=82.0.0"]
+        versions: [">=0.29.0"]
