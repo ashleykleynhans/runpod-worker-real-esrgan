@@ -1,6 +1,6 @@
 [project]
 name = "runpod-worker-real-esrgan"
-version = "3.2.0"
+version = "3.2.1"
 description = "RunPod Serverless worker for image upscaling with Real-ESRGAN and other Spandrel-supported models"
 requires-python = ">=3.12,<3.13"
 dependencies = [
@@ -13,8 +13,8 @@ dependencies = [
     "python-dotenv",
     "runpod==2.5.0",
     "spandrel",
-    "torch==2.13.0",
-    "torchvision==0.28.0",
+    "torch==2.14.1",
+    "torchvision==0.29.1",
     "tqdm",
 ]
 
@@ -31,10 +31,10 @@ package = false
 exclude-newer = "3 days"
 
 [[tool.uv.index]]
-name = "pytorch-cu129"
-url = "https://download.pytorch.org/whl/cu129"
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
 explicit = true
 
 [tool.uv.sources]
-torch = { index = "pytorch-cu129", marker = "sys_platform == 'linux' and platform_machine == 'x86_64'" }
-torchvision = { index = "pytorch-cu129", marker = "sys_platform == 'linux' and platform_machine == 'x86_64'" }
+torch = { index = "pytorch-cu130", marker = "sys_platform == 'linux' and platform_machine == 'x86_64'" }
+torchvision = { index = "pytorch-cu130", marker = "sys_platform == 'linux' and platform_machine == 'x86_64'" }

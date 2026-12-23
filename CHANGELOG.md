@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+## [3.2.1] - 2026-12-23
+
+### Changed
+- Upgrade CUDA base image to 13.0.3 and PyTorch to 2.14.1 with torchvision 0.29.1 on the cu130 index
+- Restrict RunPod allowed CUDA versions to 13.0-13.4
+- Bump version to 3.2.1
+
+### Fixed
+- Resolve RunPod Hub test failure in the GPU health check by moving off the CUDA 12.9 image
+
 ## [3.2.0] - 2026-12-23
 
 ### Changed

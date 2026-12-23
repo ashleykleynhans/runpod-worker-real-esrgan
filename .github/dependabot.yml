@@ -7,10 +7,10 @@ updates:
       interval: "weekly"
     open-pull-requests-limit: 0
     ignore:
-      # torch 2.13.0 is the latest release available on the cu129 index.
+      # torch 2.14.1 is the latest release available on the cu130 index.
       # Newer torch and torchvision releases cannot be resolved for the
-      # CUDA 12.9 image.
+      # CUDA 13.0 image.
       - dependency-name: "torch"
-        versions: [">=2.14.0"]
+        versions: [">=2.15.0"]
       - dependency-name: "torchvision"
-        versions: [">=0.29.0"]
+        versions: [">=0.30.0"]
