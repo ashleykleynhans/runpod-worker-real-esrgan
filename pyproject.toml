@@ -1,6 +1,6 @@
 [project]
 name = "runpod-worker-real-esrgan"
-version = "3.2.1"
+version = "3.2.2"
 description = "RunPod Serverless worker for image upscaling with Real-ESRGAN and other Spandrel-supported models"
 requires-python = ">=3.12,<3.13"
 dependencies = [

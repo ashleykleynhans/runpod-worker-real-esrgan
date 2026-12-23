@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file.
 
+## [3.2.2] - 2026-12-23
+
+### Security
+- Add GitHub Actions workflow dependency lockfile at `.github/workflows/actions.lock`
+- Pin workflow actions to their latest releases (checkout 7.0.1, setup-buildx-action 4.4.1, login-action 4.8.0, upload-artifact 7.0.2)
+
+### Changed
+- Refresh uv.lock transitive dependencies (boto3, botocore, cuda-pathfinder, filelock, nvidia-nvjitlink, protobuf, python-multipart, starlette, typer)
+- Bump uv from 0.13.15 to 0.14.0 in the Docker image and docker-bake
+- Keep PyTorch 2.14.1 and torchvision 0.29.1 as the latest cu130 releases
+
 ## [3.2.1] - 2026-12-23
 
 ### Changed
