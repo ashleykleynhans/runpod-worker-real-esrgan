@@ -6,10 +6,25 @@ on:
       - main
     paths:
       - 'docker-bake.hcl'
+      - '.github/workflows/**'
   workflow_dispatch:
 
 jobs:
+  verify-lockfile:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Verify workflow lockfile
+        uses: github/gh-actions-lock@verify/v0.5.1
+
   detect-changes:
+    needs: verify-lockfile
     runs-on: ubuntu-latest
     outputs:
       release: ${{ steps.extract.outputs.release }}
@@ -80,7 +95,7 @@ jobs:
           fi
 
   build-and-push:
-    needs: detect-changes
+    needs: [verify-lockfile, detect-changes]
     if: needs.detect-changes.outputs.should_build == 'true'
     runs-on: ubuntu-latest
     permissions:
@@ -202,7 +217,7 @@ jobs:
           cat built-images.json
 
   create-summary:
-    needs: [detect-changes, build-and-push]
+    needs: [verify-lockfile, detect-changes, build-and-push]
     if: needs.detect-changes.outputs.should_build == 'true'
     runs-on: ubuntu-latest
     steps:
